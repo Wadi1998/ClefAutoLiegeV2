@@ -1,0 +1,159 @@
+/**
+ * DESIGN SYSTEM - CLÉS AUTO LIÈGE
+ * Premium Dark Theme avec accents Orange
+ */
+
+:root {
+  /* === PALETTE COULEURS === */
+  --dark-900: #0a0a0a;
+  --dark-800: #1a1a1a;
+  --anthracite: #2a2a2a;
+  --anthracite-light: #3a3a3a;
+  
+  --orange-primary: #ff6b35;
+  --orange-hover: #ff8559;
+  --orange-glow: rgba(255, 107, 53, 0.3);
+  --orange-glow-intense: rgba(255, 107, 53, 0.5);
+  
+  --white: #ffffff;
+  --white-soft: #f5f5f5;
+  --gray-light: #e5e5e5;
+  --gray-medium: #999999;
+  
+  /* === GLASSMORPHISM === */
+  --glass-bg: rgba(42, 42, 42, 0.7);
+  --glass-bg-light: rgba(42, 42, 42, 0.5);
+  --glass-blur: blur(20px);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  
+  /* === GRADIENTS === */
+  --gradient-cinema: linear-gradient(135deg, transparent 0%, rgba(255, 107, 53, 0.1) 100%);
+  --gradient-overlay: linear-gradient(180deg, rgba(10, 10, 10, 0.3) 0%, rgba(10, 10, 10, 0.8) 100%);
+  --gradient-hero: linear-gradient(180deg, rgba(10, 10, 10, 0.6) 0%, rgba(10, 10, 10, 0.9) 100%);
+  
+  /* === TYPOGRAPHY === */
+  --font-primary: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  --font-size-xs: 0.75rem;      /* 12px */
+  --font-size-sm: 0.875rem;     /* 14px */
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-lg: 1.125rem;     /* 18px */
+  --font-size-xl: 1.25rem;      /* 20px */
+  --font-size-2xl: 1.5rem;      /* 24px */
+  --font-size-3xl: 1.875rem;    /* 30px */
+  --font-size-4xl: 2.25rem;     /* 36px */
+  --font-size-5xl: 3rem;        /* 48px */
+  --font-size-6xl: 3.75rem;     /* 60px */
+  
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  
+  /* === SPACING === */
+  --spacing-unit: 8px;
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  --spacing-2xl: 64px;
+  --spacing-3xl: 96px;
+  --spacing-4xl: 128px;
+  
+  /* === MOTION === */
+  --duration-instant: 100ms;
+  --duration-fast: 180ms;
+  --duration-medium: 280ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+  
+  --easing-premium: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --easing-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  
+  /* === BORDERS === */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  
+  --border-width: 1px;
+  --border-width-thick: 2px;
+  
+  /* === SHADOWS === */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 30px 80px rgba(0, 0, 0, 0.5);
+  
+  /* === GLOWS === */
+  --glow-orange: 0 0 40px var(--orange-glow);
+  --glow-orange-intense: 0 0 60px var(--orange-glow-intense);
+  --glow-orange-escalate: 0 0 80px rgba(255, 107, 53, 0.6);
+  
+  /* === Z-INDEX === */
+  --z-below: -1;
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-fixed: 1200;
+  --z-modal-backdrop: 1300;
+  --z-modal: 1400;
+  --z-popover: 1500;
+  --z-tooltip: 1600;
+  
+  /* === LAYOUT === */
+  --container-max: 1280px;
+  --container-padding: var(--spacing-md);
+  
+  /* === RESPONSIVE BREAKPOINTS (for reference in JS) === */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+/* === RESPONSIVE ADJUSTMENTS === */
+@media (max-width: 768px) {
+  :root {
+    --font-size-4xl: 1.875rem;  /* 30px */
+    --font-size-5xl: 2.25rem;   /* 36px */
+    --font-size-6xl: 2.75rem;   /* 44px */
+    
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+    --spacing-3xl: 64px;
+    
+    --container-padding: var(--spacing-sm);
+  }
+}
+
+/* === DARK MODE ADJUSTMENTS === */
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Légère adaptation si l'utilisateur préfère le mode clair */
+    /* (site reste dark mais avec meilleur contraste) */
+    --dark-900: #121212;
+    --anthracite: #2d2d2d;
+  }
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0.01ms;
+    --duration-fast: 0.01ms;
+    --duration-medium: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-slower: 0.01ms;
+  }
+}

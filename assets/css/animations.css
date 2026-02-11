@@ -1,0 +1,157 @@
+/**
+ * ANIMATIONS & MOTION - Premium Effects
+ */
+
+/* === KEYFRAMES === */
+
+/* Gradient animation (cinema background) */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Emergency pulse (bouton nuit) */
+@keyframes emergencyPulse {
+  0%, 100% { box-shadow: var(--glow-orange); transform: scale(1); }
+  50% { box-shadow: var(--glow-orange-intense); transform: scale(1.02); }
+}
+
+/* Glow escalation (scroll-triggered) */
+@keyframes glowEscalate {
+  0%, 100% { box-shadow: var(--glow-orange); }
+  50% { box-shadow: var(--glow-orange-escalate); }
+}
+
+/* Fade in + slide up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+/* Infinite scroll (bande marques) */
+@keyframes scrollInfinite {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Spin loader */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Scale pulse */
+@keyframes scalePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Progress bar */
+@keyframes progressFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* === UTILITY CLASSES === */
+
+.animate-fade-in {
+  animation: fadeIn var(--duration-medium) var(--easing-premium);
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp var(--duration-medium) var(--easing-premium);
+}
+
+.animate-slide-in-right {
+  animation: slideInRight var(--duration-slow) var(--easing-premium);
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft var(--duration-slow) var(--easing-premium);
+}
+
+/* === SCROLL REVEAL (IntersectionObserver triggered) === */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--duration-slow) var(--easing-premium),
+              transform var(--duration-slow) var(--easing-premium);
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === TRANSITIONS === */
+.transition-all {
+  transition: all var(--duration-medium) var(--easing-premium);
+}
+
+.transition-transform {
+  transition: transform var(--duration-fast) var(--easing-premium);
+}
+
+.transition-opacity {
+  transition: opacity var(--duration-fast) var(--easing-premium);
+}
+
+.transition-colors {
+  transition: background-color var(--duration-fast) var(--easing-premium),
+              color var(--duration-fast) var(--easing-premium),
+              border-color var(--duration-fast) var(--easing-premium);
+}
+
+/* === HOVER EFFECTS === */
+.hover-lift {
+  transition: transform var(--duration-fast) var(--easing-premium),
+              box-shadow var(--duration-fast) var(--easing-premium);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hover-glow:hover {
+  box-shadow: var(--glow-orange);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

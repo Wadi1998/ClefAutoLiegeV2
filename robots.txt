@@ -1,0 +1,17 @@
+# robots.txt - Clés Auto Liège
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://www.clesautoliege.be/sitemap.xml
+
+# Disallow admin/private areas (si applicable)
+# Disallow: /admin/
+# Disallow: /private/
+
+# Allow important pages
+Allow: /services/
+Allow: /zones-intervention/
+Allow: /avis.html
+Allow: /contact-urgence.html

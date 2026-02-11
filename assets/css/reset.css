@@ -1,0 +1,143 @@
+/**
+ * RESET CSS - Modern Normalization
+ * Optimisé pour performances et accessibilité
+ */
+
+/* === BOX SIZING === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* === DOCUMENT === */
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--white);
+  background-color: var(--dark-900);
+  overflow-x: hidden;
+}
+
+/* === TYPOGRAPHY === */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--white);
+}
+
+p, li, td, th {
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* === INTERACTIVE ELEMENTS === */
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+  user-select: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* === MEDIA === */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* === LISTS === */
+ul, ol {
+  list-style: none;
+}
+
+/* === TABLES === */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* === FORMS === */
+input, textarea, select {
+  display: block;
+  width: 100%;
+}
+
+/* Remove default appearance */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  display: none;
+}
+
+/* === ACCESSIBILITY === */
+/* Focus visible pour navigation clavier */
+:focus-visible {
+  outline: 2px solid var(--orange-primary);
+  outline-offset: 4px;
+}
+
+/* Cache visuellement mais garde accessible aux screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* === UTILITY === */
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--orange-primary);
+  color: var(--white);
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-bold);
+  z-index: var(--z-tooltip);
+}
+
+.skip-link:focus {
+  top: var(--spacing-sm);
+}
