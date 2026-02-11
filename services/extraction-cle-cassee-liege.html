@@ -48,7 +48,7 @@
   
   <!-- Mascotte Premium -->
   <div class="mascotte-container">
-    <img src="../assets/images/mascotte.webp" alt="Mascotte Clés Auto Liège" class="mascotte-image">
+    <img src="../assets/images/mascotte.webp" alt="Mascotte Clés Auto Liège" class="mascotte-image" width="120" height="120">
   </div>
 
   <!-- Header -->
@@ -59,6 +59,12 @@
       </a>
       
       <nav aria-label="Navigation principale">
+        <button class="hamburger" aria-label="Menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
         <ul class="nav-links">
           <li><a href="../index.html" class="nav-link">Accueil</a></li>
           
@@ -94,7 +100,7 @@
           </li>
           
           <li><a href="../avis.html" class="nav-link">Avis</a></li>
-          <li><a href="tel:0493447205" class="btn btn-primary" id="header-cta">📞 04 93 44 72 05</a></li>
+          <li><a href="tel:+32493447205" class="btn btn-primary" id="header-cta">📞 04 93 44 72 05</a></li>
         </ul>
       </nav>
     </div>
@@ -124,7 +130,7 @@
             Clé cassée dans la serrure de votre véhicule ? Extraction professionnelle rapide et sans dommage. Intervention 24h/24 partout à Liège avec matériel spécialisé.
           </p>
           <div class="hero-cta-group">
-            <a href="tel:0493447205" class="btn btn-primary">
+            <a href="tel:+32493447205" class="btn btn-primary">
               <span class="btn-icon">📞</span>
               Appeler maintenant – 24/7
             </a>
@@ -327,7 +333,7 @@
         <div class="final-cta-content">
           <h2 class="final-cta-title">Une urgence automobile ?</h2>
           <p class="final-cta-subtitle">Respirez. On s'occupe du reste.</p>
-          <a href="tel:0493447205" class="btn btn-primary btn-final-cta">
+          <a href="tel:+32493447205" class="btn btn-primary btn-final-cta">
             📞 04 93 44 72 05
           </a>
         </div>
@@ -360,7 +366,7 @@
   
   <!-- Emergency Dock (Mobile) -->
   <div class="emergency-dock" id="emergency-dock" role="complementary" aria-label="Actions rapides">
-    <button class="dock-button primary" onclick="window.location.href='tel:0493447205'" aria-label="Appeler maintenant">
+    <button class="dock-button primary" onclick="window.location.href='tel:+32493447205'" aria-label="Appeler maintenant">
       <span class="dock-icon" aria-hidden="true">📞</span>
       <span>Appeler</span>
     </button>
@@ -368,7 +374,7 @@
       <span class="dock-icon" aria-hidden="true">📍</span>
       <span>Itinéraire</span>
     </button>
-    <button class="dock-button" onclick="window.location.href='/contact-urgence'" aria-label="Contact urgence">
+    <button class="dock-button" onclick="window.location.href='tel:+32493447205'" aria-label="Contact urgence">
       <span class="dock-icon" aria-hidden="true">⚡</span>
       <span>Urgence</span>
     </button>
@@ -410,7 +416,7 @@
         <div class="footer-section">
           <h3>Contact</h3>
           <div class="footer-contact">
-            <a href="tel:0493447205" class="footer-phone">
+            <a href="tel:+32493447205" class="footer-phone">
               📞 04 93 44 72 05
             </a>
             <p class="footer-availability">
@@ -428,6 +434,9 @@
   </footer>
   
   <!-- Scripts -->
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay"></div>
+  
   <script src="../assets/js/main.js" defer></script>
   
   <!-- JSON-LD LocalBusiness -->

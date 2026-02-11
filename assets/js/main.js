@@ -580,7 +580,96 @@ class ContextualCTA {
 }
 
 // ============================================
-// 12. NAVIGATION DROPDOWN HANDLER
+// 12. MOBILE MENU HAMBURGER
+// ============================================
+
+class MobileMenu {
+  constructor() {
+    this.hamburger = document.querySelector('.hamburger');
+    this.navLinks = document.querySelector('.nav-links');
+    this.overlay = document.querySelector('.mobile-menu-overlay');
+    this.dropdowns = document.querySelectorAll('.nav-dropdown');
+    
+    if (!this.hamburger) return;
+    this.init();
+  }
+
+  init() {
+    // Toggle menu on hamburger click
+    this.hamburger.addEventListener('click', () => this.toggle());
+    
+    // Close menu on overlay click
+    if (this.overlay) {
+      this.overlay.addEventListener('click', () => this.close());
+    }
+    
+    // Handle dropdown clicks in mobile menu
+    this.dropdowns.forEach(dropdown => {
+      const button = dropdown.querySelector('.nav-link');
+      button.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024) {
+          e.preventDefault();
+          this.toggleDropdown(dropdown);
+        }
+      });
+    });
+    
+    // Close menu on link click (but not on dropdowns)
+    document.querySelectorAll('.nav-links a:not(.nav-dropdown .nav-link)').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 1024) {
+          this.close();
+        }
+      });
+    });
+    
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.isOpen()) {
+        this.close();
+      }
+    });
+  }
+
+  toggle() {
+    if (this.isOpen()) {
+      this.close();
+    } else {
+      this.open();
+    }
+  }
+
+  open() {
+    this.hamburger.classList.add('active');
+    this.navLinks.classList.add('active');
+    if (this.overlay) this.overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  close() {
+    this.hamburger.classList.remove('active');
+    this.navLinks.classList.remove('active');
+    if (this.overlay) this.overlay.classList.remove('active');
+    document.body.style.overflow = '';
+    
+    // Close all dropdowns
+    this.dropdowns.forEach(dd => dd.classList.remove('active'));
+  }
+
+  isOpen() {
+    return this.navLinks.classList.contains('active');
+  }
+
+  toggleDropdown(dropdown) {
+    dropdown.classList.toggle('active');
+    const button = dropdown.querySelector('.nav-link');
+    const isExpanded = dropdown.classList.contains('active');
+    button.setAttribute('aria-expanded', isExpanded);
+  }
+}
+
+// ============================================
+// 13. NAVIGATION DROPDOWN HANDLER (Desktop)
 // ============================================
 
 class DropdownNav {
@@ -591,20 +680,23 @@ class DropdownNav {
   }
 
   init() {
-    // Handle click on dropdown buttons
+    // Handle desktop hover/click
     this.dropdowns.forEach(dropdown => {
       const button = dropdown.querySelector('.nav-link');
       
-      // Toggle on click
+      // Toggle on click for desktop
       button.addEventListener('click', (e) => {
-        e.preventDefault();
-        this.toggleDropdown(dropdown);
+        if (window.innerWidth > 1024) {
+          e.preventDefault();
+          this.toggleDropdown(dropdown);
+        }
       });
 
       // Close on outside click
       document.addEventListener('click', (e) => {
-        if (!dropdown.contains(e.target)) {
+        if (!dropdown.contains(e.target) && window.innerWidth > 1024) {
           dropdown.classList.remove('active');
+          button.setAttribute('aria-expanded', 'false');
         }
       });
     });
@@ -615,13 +707,19 @@ class DropdownNav {
 
   toggleDropdown(dropdown) {
     const isActive = dropdown.classList.contains('active');
+    const button = dropdown.querySelector('.nav-link');
     
     // Close all dropdowns
-    this.dropdowns.forEach(dd => dd.classList.remove('active'));
+    this.dropdowns.forEach(dd => {
+      dd.classList.remove('active');
+      const btn = dd.querySelector('.nav-link');
+      btn.setAttribute('aria-expanded', 'false');
+    });
     
     // Toggle current dropdown
     if (!isActive) {
       dropdown.classList.add('active');
+      button.setAttribute('aria-expanded', 'true');
     }
   }
 
@@ -656,7 +754,7 @@ class DropdownNav {
 }
 
 // ============================================
-// 13. PERFORMANCE OPTIMIZATIONS
+// 14. PERFORMANCE OPTIMIZATIONS
 // ============================================
 
 // Lazy load images
@@ -689,5 +787,6 @@ document.addEventListener('DOMContentLoaded', () => {
   new InactivityDetector();
   new CallConfirmation();
   new ContextualCTA();
-  new DropdownNav();
+  new MobileMenu(); // Mobile hamburger menu
+  new DropdownNav(); // Desktop dropdowns
 });
